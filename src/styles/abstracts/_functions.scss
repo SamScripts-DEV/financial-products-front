@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use 'tokens';
+@use 'semantic';
+
+@function token($name) {
+  @if not map.has-key(semantic.$semantic, $name) {
+    @error 'Unknown semantic token: #{$name}';
+  }
+  @return var(--#{$name});
+}
+
+@function space($step) {
+  @if not map.has-key(tokens.$spacing, '#{$step}') {
+    @error 'Unknown spacing step: #{$step}';
+  }
+  @return var(--space-#{$step});
+}

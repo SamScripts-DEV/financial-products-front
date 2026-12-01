@@ -1,0 +1,20 @@
+@use 'sass:meta';
+@use 'abstracts' as *;
+
+:root {
+  @each $group, $scale in $primitives {
+    @each $name, $value in $scale {
+      --#{$group}-#{$name}: #{meta.inspect($value)};
+    }
+  }
+
+  @each $name, $value in $semantic {
+    --#{$name}: #{meta.inspect($value)};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @each $name, $value in $durations {
+      --duration-#{$name}: 0ms;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@use 'abstracts' as *;
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  color: token('color-text-default');
+  background-color: token('surface-page');
+}
+
+h1,
+h2,
+h3 {
+  color: token('color-brand');
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+}
+
+a {
+  color: token('color-brand');
+}
