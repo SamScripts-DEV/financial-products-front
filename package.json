@@ -10,7 +10,9 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"server/src/**/*.ts\" \"*.{js,mjs,json}\""
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"server/*.json\" \"*.{js,mjs,json}\"",
+    "api": "pnpm --filter financial-products-api start",
+    "dev": "concurrently -n api,web -c blue,green \"pnpm api\" \"pnpm start\""
   },
   "private": true,
   "packageManager": "pnpm@12.25.1",
@@ -32,6 +34,7 @@
     "@eslint/js": "^10.0.1",
     "@types/jest": "30.0.0",
     "angular-eslint": "22.8.0",
+    "concurrently": "10.0.7",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "10.1.9",
     "jest": "30.5.2",
