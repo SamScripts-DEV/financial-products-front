@@ -1,0 +1,94 @@
+$colors: (
+  'yellow-400': #ffdd00,
+  'yellow-500': #f2d000,
+  'navy-700': #233f7a,
+  'navy-900': #0f265c,
+  'gray-50': #f5f6f8,
+  'gray-100': #eceff3,
+  'gray-200': #dfe3e9,
+  'gray-400': #9aa3b0,
+  'gray-600': #5a6472,
+  'gray-900': #1d2430,
+  'white': #ffffff,
+  'red-50': #fdeeee,
+  'red-600': #d32f2f,
+  'green-50': #edf7ee,
+  'green-700': #2e7d32,
+);
+
+$spacing: (
+  '0': 0,
+  '1': 4px,
+  '2': 8px,
+  '3': 12px,
+  '4': 16px,
+  '5': 20px,
+  '6': 24px,
+  '8': 32px,
+  '10': 40px,
+  '12': 48px,
+);
+
+$radii: (
+  'sm': 4px,
+  'md': 8px,
+  'lg': 12px,
+  'full': 9999px,
+);
+
+$shadows: (
+  'sm': 0 1px 2px rgb(15 38 92 / 8%),
+  'md': 0 4px 12px rgb(15 38 92 / 12%),
+  'lg': 0 12px 32px rgb(15 38 92 / 18%),
+);
+
+$font-families: (
+  'base': (
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif,
+  ),
+);
+
+$font-sizes: (
+  'xs': 0.75rem,
+  'sm': 0.875rem,
+  'md': 1rem,
+  'lg': 1.25rem,
+  'xl': 1.5rem,
+);
+
+$font-weights: (
+  'regular': 400,
+  'medium': 500,
+  'bold': 700,
+);
+
+$z-indexes: (
+  'sticky': 10,
+  'dropdown': 100,
+  'overlay': 900,
+  'modal': 1000,
+  'toast': 1100,
+);
+
+$durations: (
+  'fast': 120ms,
+  'base': 200ms,
+  'slow': 320ms,
+);
+
+$primitives: (
+  'color': $colors,
+  'space': $spacing,
+  'radius': $radii,
+  'shadow': $shadows,
+  'font-family': $font-families,
+  'font-size': $font-sizes,
+  'font-weight': $font-weights,
+  'z': $z-indexes,
+  'duration': $durations,
+);
