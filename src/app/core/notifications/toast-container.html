@@ -1,0 +1,24 @@
+<section class="toast-container" aria-label="Notificaciones">
+  @for (toast of toasts(); track toast.id) {
+    <div
+      [class]="'toast toast--' + toast.type"
+      [attr.role]="a11yByType[toast.type].role"
+      [attr.aria-live]="a11yByType[toast.type].live"
+      aria-atomic="true"
+      (mouseenter)="pause(toast.id)"
+      (mouseleave)="resume(toast.id)"
+      (focusin)="pause(toast.id)"
+      (focusout)="resume(toast.id)"
+    >
+      <p class="toast__message">{{ toast.message }}</p>
+      <button
+        type="button"
+        class="toast__close"
+        aria-label="Cerrar notificación"
+        (click)="dismiss(toast.id)"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+  }
+</section>
