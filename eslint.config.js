@@ -37,7 +37,7 @@ module.exports = defineConfig([
       ],
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'app', style: 'kebab-case' },
+        { type: ['element', 'attribute'], prefix: 'app', style: 'kebab-case' },
       ],
       '@typescript-eslint/no-explicit-any': 'error',
       'no-console': 'error',
