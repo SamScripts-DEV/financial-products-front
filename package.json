@@ -10,7 +10,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"server/*.json\" \"*.{js,mjs,json}\"",
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"server/*.json\" \"server/src/**/*.ts\" \"*.{js,mjs,json}\"",
     "api": "pnpm --filter financial-products-api start",
     "dev": "concurrently -n api,web -c blue,green \"pnpm api\" \"pnpm start\""
   },
