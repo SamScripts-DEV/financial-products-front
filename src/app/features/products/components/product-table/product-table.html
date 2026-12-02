@@ -1,0 +1,69 @@
+<div class="product-table" [attr.aria-busy]="loading()">
+  <table class="product-table__table">
+    <caption class="visually-hidden">
+      Productos financieros
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" class="product-table__header product-table__header--logo">Logo</th>
+        <th scope="col" class="product-table__header">Nombre del producto</th>
+        <th scope="col" class="product-table__header">
+          <span class="product-table__heading">
+            Descripción
+            <app-info-tooltip text="Detalle del producto financiero y sus características." />
+          </span>
+        </th>
+        <th scope="col" class="product-table__header">
+          <span class="product-table__heading">
+            Fecha de liberación
+            <app-info-tooltip text="Fecha desde la que el producto está disponible." />
+          </span>
+        </th>
+        <th scope="col" class="product-table__header">
+          <span class="product-table__heading">
+            Fecha de reestructuración
+            <app-info-tooltip text="Fecha de revisión: un año después de la liberación." />
+          </span>
+        </th>
+        <th scope="col" class="product-table__header product-table__header--actions">
+          <span class="visually-hidden">Acciones</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        @for (row of placeholderRows(); track row) {
+          <tr aria-hidden="true">
+            <td class="product-table__cell product-table__cell--logo">
+              <app-skeleton width="40px" height="40px" shape="circle" />
+            </td>
+            <td class="product-table__cell"><app-skeleton width="70%" /></td>
+            <td class="product-table__cell"><app-skeleton width="85%" /></td>
+            <td class="product-table__cell"><app-skeleton width="60%" /></td>
+            <td class="product-table__cell"><app-skeleton width="60%" /></td>
+            <td class="product-table__cell"></td>
+          </tr>
+        }
+      } @else {
+        @for (product of products(); track product.id) {
+          <tr>
+            <td class="product-table__cell product-table__cell--logo">
+              <app-avatar [src]="product.logo" [name]="product.name" />
+            </td>
+            <td class="product-table__cell">
+              <span class="product-table__text" [title]="product.name">{{ product.name }}</span>
+            </td>
+            <td class="product-table__cell">
+              <span class="product-table__text" [title]="product.description">
+                {{ product.description }}
+              </span>
+            </td>
+            <td class="product-table__cell">{{ product.dateRelease | displayDate }}</td>
+            <td class="product-table__cell">{{ product.dateRevision | displayDate }}</td>
+            <td class="product-table__cell"></td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
