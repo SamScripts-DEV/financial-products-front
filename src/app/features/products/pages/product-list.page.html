@@ -1,0 +1,59 @@
+<section class="product-list">
+  <h1 class="visually-hidden">Productos financieros</h1>
+
+  <div class="product-list__toolbar">
+    <app-product-search [query]="facade.query()" (search)="facade.setQuery($event)" />
+    <a class="product-list__button" routerLink="/products/new">Agregar</a>
+  </div>
+
+  <div class="product-list__panel">
+    @if (facade.blockingError(); as error) {
+      <app-empty-state
+        variant="error"
+        heading="No pudimos cargar los productos"
+        [description]="error.message"
+      >
+        <button type="button" class="product-list__button" (click)="facade.retry()">
+          Reintentar
+        </button>
+      </app-empty-state>
+    } @else {
+      @if (showProducts()) {
+        <app-product-table
+          [products]="facade.visibleProducts()"
+          [loading]="facade.isInitialLoading()"
+          [skeletonRows]="facade.pageSize()"
+        />
+        <app-product-card-list
+          [products]="facade.visibleProducts()"
+          [loading]="facade.isInitialLoading()"
+          [skeletonRows]="facade.pageSize()"
+        />
+      } @else if (facade.hasProducts()) {
+        <app-empty-state
+          [heading]="noResultsHeading()"
+          description="Revisa la ortografía o prueba con otro nombre o descripción."
+        >
+          <button type="button" class="product-list__button" (click)="clearSearch()">
+            Limpiar búsqueda
+          </button>
+        </app-empty-state>
+      } @else {
+        <app-empty-state
+          heading="Aún no hay productos"
+          description="Agrega el primer producto financiero para verlo aquí."
+        >
+          <a class="product-list__button" routerLink="/products/new">Agregar producto</a>
+        </app-empty-state>
+      }
+
+      <footer class="product-list__footer">
+        <p role="status">{{ resultsLabel() }}</p>
+        <app-page-size-select
+          [size]="facade.pageSize()"
+          (sizeChange)="facade.setPageSize($event)"
+        />
+      </footer>
+    }
+  </div>
+</section>
