@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
-import { AppError, AppErrorKind } from './app-error.model';
+import { AppError, AppErrorKind, isAppError } from './app-error.model';
 
 export const ERROR_MESSAGES: Readonly<Record<AppErrorKind, string>> = {
   network: 'No se pudo conectar con el servidor. Por favor, revise su conexión a internet.',
@@ -13,6 +13,7 @@ export const ERROR_MESSAGES: Readonly<Record<AppErrorKind, string>> = {
 
 const NETWORK_ERROR_STATUS = 0;
 const SERVER_ERROR_MIN_STATUS = HttpStatusCode.InternalServerError;
+const NON_HTTP_ERROR_STATUS = -1;
 
 const KIND_BY_STATUS: ReadonlyMap<number, AppErrorKind> = new Map([
   [NETWORK_ERROR_STATUS, 'network'],
@@ -31,4 +32,10 @@ function resolveKind(status: number): AppErrorKind {
 export function mapHttpError(error: HttpErrorResponse): AppError {
   const kind = resolveKind(error.status);
   return { kind, status: error.status, message: ERROR_MESSAGES[kind] };
+}
+
+export function toAppError(error: unknown): AppError {
+  return isAppError(error)
+    ? error
+    : { kind: 'unknown', status: NON_HTTP_ERROR_STATUS, message: ERROR_MESSAGES.unknown };
 }

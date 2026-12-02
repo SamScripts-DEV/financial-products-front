@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { AppErrorKind, isAppError } from './app-error.model';
-import { ERROR_MESSAGES, mapHttpError } from './http-error.mapper';
+import { ERROR_MESSAGES, mapHttpError, toAppError } from './http-error.mapper';
 
 describe('mapHttpError', () => {
   it.each<[number, AppErrorKind]>([
@@ -45,4 +45,20 @@ describe('isAppError', () => {
       expect(isAppError(value)).toBe(false);
     },
   );
+});
+
+describe('toAppError', () => {
+  it('should return an AppError unchanged', () => {
+    const appError = mapHttpError(new HttpErrorResponse({ status: 404 }));
+
+    expect(toAppError(appError)).toBe(appError);
+  });
+
+  it('should map any other error to an unknown AppError', () => {
+    expect(toAppError(new Error('boom'))).toEqual({
+      kind: 'unknown',
+      status: -1,
+      message: ERROR_MESSAGES.unknown,
+    });
+  });
 });
