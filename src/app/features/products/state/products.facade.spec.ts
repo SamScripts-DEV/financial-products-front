@@ -1,0 +1,141 @@
+import { TestBed } from '@angular/core/testing';
+import { Subject, of, throwError } from 'rxjs';
+import { AppError } from '../../../core/errors/app-error.model';
+import { ERROR_MESSAGES } from '../../../core/errors/http-error.mapper';
+import { ToastService } from '../../../core/notifications/toast.service';
+import { Product } from '../domain/product.model';
+import { ProductRepository } from '../domain/product.repository';
+import { ProductsFacade } from './products.facade';
+
+function buildProduct(id: string, name: string): Product {
+  return {
+    id,
+    name,
+    description: 'Producto financiero',
+    logo: 'https://example.com/logo.png',
+    dateRelease: '2026-12-02',
+    dateRevision: '2027-12-02',
+  };
+}
+
+describe('ProductsFacade', () => {
+  const credit = buildProduct('trj-crd', 'Tarjeta Crédito');
+  const debit = buildProduct('trj-deb', 'Tarjeta Débito');
+  const serverError: AppError = { kind: 'server', status: 500, message: ERROR_MESSAGES.server };
+
+  let facade: ProductsFacade;
+  let repository: jest.Mocked<ProductRepository>;
+  let toastService: ToastService;
+
+  beforeEach(() => {
+    repository = {
+      getAll: jest.fn(),
+      create: jest.fn(),
+      update: jest.fn(),
+      remove: jest.fn(),
+      verifyId: jest.fn(),
+    };
+    TestBed.configureTestingModule({
+      providers: [{ provide: ProductRepository, useValue: repository }],
+    });
+    facade = TestBed.inject(ProductsFacade);
+    toastService = TestBed.inject(ToastService);
+  });
+
+  it('should load the products', () => {
+    repository.getAll.mockReturnValue(of([credit, debit]));
+
+    facade.load();
+
+    expect(facade.visibleProducts()).toEqual([credit, debit]);
+    expect(facade.resultsCount()).toBe(2);
+    expect(facade.isLoading()).toBe(false);
+  });
+
+  it('should flag the initial load while there are no products', () => {
+    repository.getAll.mockReturnValue(new Subject<readonly Product[]>());
+
+    facade.load();
+
+    expect(facade.isLoading()).toBe(true);
+    expect(facade.isInitialLoading()).toBe(true);
+  });
+
+  it('should keep showing the cached products while refreshing', () => {
+    repository.getAll
+      .mockReturnValueOnce(of([credit]))
+      .mockReturnValueOnce(new Subject<readonly Product[]>());
+    facade.load();
+
+    facade.load();
+
+    expect(facade.isLoading()).toBe(true);
+    expect(facade.isInitialLoading()).toBe(false);
+    expect(facade.visibleProducts()).toEqual([credit]);
+  });
+
+  it('should ignore a load while another one is in progress', () => {
+    repository.getAll.mockReturnValue(new Subject<readonly Product[]>());
+
+    facade.load();
+    facade.load();
+
+    expect(repository.getAll).toHaveBeenCalledTimes(1);
+  });
+
+  it('should expose a blocking error and notify it when the first load fails', () => {
+    repository.getAll.mockReturnValue(throwError(() => serverError));
+
+    facade.load();
+
+    expect(facade.blockingError()).toEqual(serverError);
+    expect(toastService.toasts()).toEqual([
+      expect.objectContaining({ type: 'error', message: serverError.message }),
+    ]);
+  });
+
+  it('should keep the cached products and only notify when a refresh fails', () => {
+    repository.getAll
+      .mockReturnValueOnce(of([credit]))
+      .mockReturnValueOnce(throwError(() => serverError));
+    facade.load();
+
+    facade.load();
+
+    expect(facade.blockingError()).toBeNull();
+    expect(facade.visibleProducts()).toEqual([credit]);
+    expect(toastService.toasts()).toHaveLength(1);
+  });
+
+  it('should use the unknown message for unexpected errors', () => {
+    repository.getAll.mockReturnValue(throwError(() => new Error('boom')));
+
+    facade.load();
+
+    expect(facade.blockingError()?.message).toBe(ERROR_MESSAGES.unknown);
+  });
+
+  it('should load again on retry', () => {
+    repository.getAll
+      .mockReturnValueOnce(throwError(() => serverError))
+      .mockReturnValueOnce(of([credit]));
+    facade.load();
+
+    facade.retry();
+
+    expect(facade.blockingError()).toBeNull();
+    expect(facade.visibleProducts()).toEqual([credit]);
+  });
+
+  it('should filter and limit the products through the store', () => {
+    repository.getAll.mockReturnValue(of([credit, debit]));
+    facade.load();
+
+    facade.setQuery('debito');
+    facade.setPageSize(10);
+
+    expect(facade.query()).toBe('debito');
+    expect(facade.pageSize()).toBe(10);
+    expect(facade.visibleProducts()).toEqual([debit]);
+  });
+});

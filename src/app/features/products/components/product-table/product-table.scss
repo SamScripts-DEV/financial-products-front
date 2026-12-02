@@ -1,0 +1,66 @@
+@use 'abstracts' as *;
+
+:host {
+  display: none;
+
+  @include respond-to('md') {
+    display: block;
+  }
+}
+
+.product-table {
+  overflow-x: auto;
+
+  @include respond-to('lg') {
+    overflow: visible;
+  }
+}
+
+.product-table__table {
+  inline-size: 100%;
+  min-inline-size: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-size-sm);
+}
+
+.product-table__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  padding: space(4);
+  background: token('surface-table-header');
+  font-weight: var(--font-weight-bold);
+  text-align: start;
+
+  &--logo {
+    inline-size: 96px;
+    text-align: center;
+  }
+
+  &--actions {
+    inline-size: 56px;
+  }
+}
+
+.product-table__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+}
+
+.product-table__cell {
+  padding: space(3) space(4);
+  border-block-end: 1px solid token('color-border-default');
+  vertical-align: middle;
+
+  &--logo {
+    text-align: center;
+  }
+}
+
+.product-table__text {
+  display: block;
+
+  @include truncate;
+}
