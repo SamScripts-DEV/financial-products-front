@@ -1,5 +1,5 @@
 <section class="product-list">
-  <h1 class="visually-hidden">Productos financieros</h1>
+  <h1 #heading class="visually-hidden" tabindex="-1">Productos financieros</h1>
 
   <div class="product-list__toolbar">
     <app-product-search [query]="facade.query()" (search)="facade.setQuery($event)" />
@@ -22,12 +22,14 @@
           [loading]="facade.isInitialLoading()"
           [skeletonRows]="facade.pageSize()"
           (edit)="editProduct($event)"
+          (remove)="removeProduct($event)"
         />
         <app-product-card-list
           [products]="facade.visibleProducts()"
           [loading]="facade.isInitialLoading()"
           [skeletonRows]="facade.pageSize()"
           (edit)="editProduct($event)"
+          (remove)="removeProduct($event)"
         />
       } @else if (facade.hasProducts()) {
         <app-empty-state
