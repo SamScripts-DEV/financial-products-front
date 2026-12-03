@@ -14,14 +14,16 @@ import { todayIso } from '../../../../shared/utils/date.utils';
 import { isTodayOrLater } from '../../../../shared/validators/date.rules';
 import { PRODUCT_CONSTRAINTS } from '../../domain/product.constraints';
 import { Product } from '../../domain/product.model';
-import { ProductRepository } from '../../domain/product.repository';
+import { Observable } from 'rxjs';
 
 export type ProductFormMode = 'create' | 'edit';
 export type ProductFormValue = Omit<Product, 'dateRevision'>;
 
+export type IdVerifier = (id: string) => Observable<boolean>;
+
 export interface ProductSchemaOptions {
-  readonly mode: ProductFormMode;
-  readonly repository: ProductRepository;
+  readonly mode: () => ProductFormMode;
+  readonly verifyId: IdVerifier;
   readonly today?: () => string;
 }
 
@@ -44,7 +46,7 @@ export const PRODUCT_FORM_MESSAGES = {
 
 export function createProductSchema({
   mode,
-  repository,
+  verifyId,
   today = todayIso,
 }: ProductSchemaOptions): Schema<ProductFormValue> {
   return schema<ProductFormValue>((path) => {
@@ -55,11 +57,8 @@ export function createProductSchema({
     required(path.logo, { message: PRODUCT_FORM_MESSAGES.required });
     releaseDateRules(path.dateRelease, today);
 
-    if (mode === 'create') {
-      idAvailabilityRule(path.id, repository);
-    } else {
-      disabled(path.id);
-    }
+    idAvailabilityRule(path.id, verifyId);
+    disabled(path.id, { when: () => mode() === 'edit' });
   });
 }
 
@@ -83,12 +82,11 @@ function releaseDateRules(path: SchemaPath<string>, today: () => string): void {
   );
 }
 
-function idAvailabilityRule(path: SchemaPath<string>, repository: ProductRepository): void {
+function idAvailabilityRule(path: SchemaPath<string>, verifyId: IdVerifier): void {
   validateAsync(path, {
     params: ({ value }) => value(),
     debounce: ID_VERIFICATION_DEBOUNCE_MS,
-    factory: (id) =>
-      rxResource({ params: () => id(), stream: ({ params }) => repository.verifyId(params) }),
+    factory: (id) => rxResource({ params: () => id(), stream: ({ params }) => verifyId(params) }),
     onSuccess: (exists) =>
       exists ? { kind: 'idTaken', message: PRODUCT_FORM_MESSAGES.idTaken } : null,
     onError: () => ({
