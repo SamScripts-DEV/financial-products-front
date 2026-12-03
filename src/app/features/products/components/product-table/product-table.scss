@@ -57,6 +57,18 @@
   &--logo {
     text-align: center;
   }
+
+  &--actions {
+    padding-inline: space(1);
+    text-align: center;
+  }
+}
+
+.product-table__menu-placeholder {
+  display: inline-block;
+  inline-size: 44px;
+  block-size: 44px;
+  vertical-align: middle;
 }
 
 .product-table__text {

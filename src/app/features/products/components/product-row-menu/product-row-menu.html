@@ -1,0 +1,34 @@
+@if (presentation() === 'sheet') {
+  <button
+    type="button"
+    class="product-row-menu__trigger"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="sheetOpen()"
+    [attr.aria-label]="label()"
+    (click)="sheetOpen.set(true)"
+  >
+    <svg class="product-row-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="12" cy="19" r="2" />
+    </svg>
+  </button>
+  <app-bottom-sheet [heading]="product().name" [(open)]="sheetOpen">
+    <ul class="product-row-menu__actions">
+      @for (action of actions; track action.id) {
+        <li>
+          <button
+            type="button"
+            class="product-row-menu__action"
+            [class.product-row-menu__action--danger]="action.tone === 'danger'"
+            (click)="choose(action.id)"
+          >
+            {{ action.label }}
+          </button>
+        </li>
+      }
+    </ul>
+  </app-bottom-sheet>
+} @else {
+  <app-dropdown-menu [items]="actions" [label]="label()" (selected)="choose($event)" />
+}

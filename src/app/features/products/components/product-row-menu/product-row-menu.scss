@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+:host {
+  display: inline-flex;
+}
+
+.product-row-menu__trigger {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: token('color-text-muted');
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: token('surface-muted');
+    color: token('color-brand');
+  }
+
+  @include focus-ring;
+}
+
+.product-row-menu__icon {
+  inline-size: space(5);
+  block-size: space(5);
+  fill: currentColor;
+}
+
+.product-row-menu__actions {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-row-menu__action {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-inline: space(4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: token('color-text-default');
+  font: inherit;
+  font-size: var(--font-size-md);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: token('surface-hover');
+  }
+
+  @include focus-ring;
+
+  &--danger {
+    color: token('color-text-error');
+  }
+}

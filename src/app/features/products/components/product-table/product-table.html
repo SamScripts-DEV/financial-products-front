@@ -60,7 +60,17 @@
             </td>
             <td class="product-table__cell">{{ product.dateRelease | displayDate }}</td>
             <td class="product-table__cell">{{ product.dateRevision | displayDate }}</td>
-            <td class="product-table__cell"></td>
+            <td class="product-table__cell product-table__cell--actions">
+              @defer (on idle) {
+                <app-product-row-menu
+                  [product]="product"
+                  (edit)="edit.emit($event)"
+                  (remove)="remove.emit($event)"
+                />
+              } @placeholder {
+                <span class="product-table__menu-placeholder" aria-hidden="true"></span>
+              }
+            </td>
           </tr>
         }
       }
