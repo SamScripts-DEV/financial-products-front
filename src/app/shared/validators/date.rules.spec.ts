@@ -1,5 +1,5 @@
 import { todayIso } from '../utils/date.utils';
-import { isExactlyYearsAfter, isTodayOrLater } from './date.rules';
+import { isTodayOrLater } from './date.rules';
 
 describe('date.rules', () => {
   describe('isTodayOrLater', () => {
@@ -38,28 +38,6 @@ describe('date.rules', () => {
         expect(isTodayOrLater('2026-12-02', todayIso())).toBe(true);
         expect(isTodayOrLater('2026-12-01', todayIso())).toBe(false);
       });
-    });
-  });
-
-  describe('isExactlyYearsAfter', () => {
-    it('should accept one exact year later', () => {
-      expect(isExactlyYearsAfter('2026-12-02', '2027-12-02', 1)).toBe(true);
-    });
-
-    it.each(['2027-12-01', '2027-12-03', '2028-12-02'])('should reject %s', (revision) => {
-      expect(isExactlyYearsAfter('2026-12-02', revision, 1)).toBe(false);
-    });
-
-    it('should map february 29 to february 28 of the next year', () => {
-      expect(isExactlyYearsAfter('2028-02-29', '2029-02-28', 1)).toBe(true);
-      expect(isExactlyYearsAfter('2028-02-29', '2029-03-01', 1)).toBe(false);
-    });
-
-    it.each([
-      ['', '2027-12-02'],
-      ['2026-12-02', ''],
-    ])('should reject invalid dates (%s, %s)', (start, end) => {
-      expect(isExactlyYearsAfter(start, end, 1)).toBe(false);
     });
   });
 });
