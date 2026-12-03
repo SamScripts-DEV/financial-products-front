@@ -6,10 +6,19 @@ import { ProductCardList } from '../components/product-card-list/product-card-li
 import { ProductSearch } from '../components/product-search/product-search';
 import { ProductTable } from '../components/product-table/product-table';
 import { ProductsFacade } from '../state/products.facade';
+import { Button } from '../../../shared/ui/button/button';
 
 @Component({
   selector: 'app-product-list-page',
-  imports: [EmptyState, PageSizeSelect, ProductCardList, ProductSearch, ProductTable, RouterLink],
+  imports: [
+    EmptyState,
+    PageSizeSelect,
+    ProductCardList,
+    ProductSearch,
+    ProductTable,
+    RouterLink,
+    Button,
+  ],
   templateUrl: './product-list.page.html',
   styleUrl: './product-list.page.scss',
 })

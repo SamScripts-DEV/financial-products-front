@@ -72,6 +72,7 @@ describe('ProductListPage', () => {
     await render(throwError(() => serverError));
 
     expect(host.querySelector('[role="alert"]')?.textContent).toContain(serverError.message);
+    expect(findButton('Reintentar')?.classList).toContain('button');
 
     repository.getAll.mockReturnValue(of([credit]));
     findButton('Reintentar')?.click();

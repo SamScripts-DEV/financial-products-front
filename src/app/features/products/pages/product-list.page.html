@@ -3,7 +3,7 @@
 
   <div class="product-list__toolbar">
     <app-product-search [query]="facade.query()" (search)="facade.setQuery($event)" />
-    <a class="product-list__button" routerLink="/products/new">Agregar</a>
+    <a app-button routerLink="/products/new">Agregar</a>
   </div>
 
   <div class="product-list__panel">
@@ -13,9 +13,7 @@
         heading="No pudimos cargar los productos"
         [description]="error.message"
       >
-        <button type="button" class="product-list__button" (click)="facade.retry()">
-          Reintentar
-        </button>
+        <button type="button" app-button (click)="facade.retry()">Reintentar</button>
       </app-empty-state>
     } @else {
       @if (showProducts()) {
@@ -34,16 +32,14 @@
           [heading]="noResultsHeading()"
           description="Revisa la ortografía o prueba con otro nombre o descripción."
         >
-          <button type="button" class="product-list__button" (click)="clearSearch()">
-            Limpiar búsqueda
-          </button>
+          <button type="button" app-button (click)="clearSearch()">Limpiar búsqueda</button>
         </app-empty-state>
       } @else {
         <app-empty-state
           heading="Aún no hay productos"
           description="Agrega el primer producto financiero para verlo aquí."
         >
-          <a class="product-list__button" routerLink="/products/new">Agregar producto</a>
+          <a app-button routerLink="/products/new">Agregar producto</a>
         </app-empty-state>
       }
 

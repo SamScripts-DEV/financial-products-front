@@ -35,27 +35,3 @@
   gap: space(3);
   font-size: var(--font-size-sm);
 }
-
-.product-list__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 44px;
-  padding-inline: space(6);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: token('color-action-primary');
-  color: token('color-action-primary-text');
-  font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--duration-fast);
-
-  &:hover {
-    background: token('color-action-primary-hover');
-  }
-
-  @include focus-ring;
-}
