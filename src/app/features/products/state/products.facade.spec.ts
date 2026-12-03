@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { Subject, of, throwError } from 'rxjs';
+import { Subject, of, throwError, firstValueFrom } from 'rxjs';
 import { AppError } from '../../../core/errors/app-error.model';
 import { ERROR_MESSAGES } from '../../../core/errors/http-error.mapper';
 import { ToastService } from '../../../core/notifications/toast.service';
 import { Product } from '../domain/product.model';
 import { ProductRepository } from '../domain/product.repository';
-import { ProductsFacade } from './products.facade';
+import { ProductsFacade, PRODUCT_CREATED_MESSAGE } from './products.facade';
 
 function buildProduct(id: string, name: string): Product {
   return {
@@ -137,5 +137,57 @@ describe('ProductsFacade', () => {
     expect(facade.query()).toBe('debito');
     expect(facade.pageSize()).toBe(10);
     expect(facade.visibleProducts()).toEqual([debit]);
+  });
+
+  describe('create', () => {
+    it('should add the created product and notify success', async () => {
+      repository.create.mockReturnValue(of(credit));
+
+      const created = await facade.create(credit);
+
+      expect(created).toBe(true);
+      expect(repository.create).toHaveBeenCalledWith(credit);
+      expect(facade.visibleProducts()).toEqual([credit]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'success', message: PRODUCT_CREATED_MESSAGE }),
+      ]);
+    });
+
+    it('should store the product returned by the api', async () => {
+      const normalized = { ...credit, name: 'Tarjeta Crédito Oro' };
+      repository.create.mockReturnValue(of(normalized));
+
+      await facade.create(credit);
+
+      expect(facade.visibleProducts()).toEqual([normalized]);
+    });
+
+    it('should keep the store untouched and notify the error when it fails', async () => {
+      const badRequest: AppError = {
+        kind: 'badRequest',
+        status: 400,
+        message: ERROR_MESSAGES.badRequest,
+      };
+      repository.getAll.mockReturnValue(of([debit]));
+      repository.create.mockReturnValue(throwError(() => badRequest));
+      facade.load();
+
+      const created = await facade.create(credit);
+
+      expect(created).toBe(false);
+      expect(facade.visibleProducts()).toEqual([debit]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'error', message: ERROR_MESSAGES.badRequest }),
+      ]);
+    });
+  });
+
+  it('should delegate the id verification to the repository', async () => {
+    repository.verifyId.mockReturnValue(of(true));
+
+    const exists = await firstValueFrom(facade.verifyId('trj-crd'));
+
+    expect(exists).toBe(true);
+    expect(repository.verifyId).toHaveBeenCalledWith('trj-crd');
   });
 });

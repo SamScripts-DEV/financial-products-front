@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+}
+
+.product-form__fields {
+  display: grid;
+  gap: space(2);
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: space(8);
+  }
+}
+
+.product-form__actions {
+  display: flex;
+  gap: space(4);
+  justify-content: center;
+
+  > button {
+    flex: 1;
+  }
+
+  @include respond-to('md') {
+    gap: space(12);
+
+    > button {
+      flex: none;
+    }
+  }
+}

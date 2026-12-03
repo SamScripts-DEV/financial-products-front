@@ -1,0 +1,17 @@
+<div class="product-create">
+  <a app-back-link class="product-create__back" [routerLink]="productsUrl">Volver al listado</a>
+
+  <section class="product-create__card" aria-labelledby="product-create-title">
+    <header class="product-create__header">
+      <h1 id="product-create-title" class="product-create__title">Formulario de Registro</h1>
+    </header>
+
+    <div class="product-create__body">
+      <app-product-form
+        [idVerifier]="facade.verifyId"
+        [busy]="saving()"
+        (submitted)="create($event)"
+      />
+    </div>
+  </section>
+</div>
