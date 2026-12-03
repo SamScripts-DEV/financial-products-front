@@ -5,8 +5,7 @@ import { Product } from '../domain/product.model';
 import { ProductsFacade } from '../state/products.facade';
 import { RouterLink } from '@angular/router';
 import { BackLink } from '../../../shared/ui/back-link/back-link';
-
-export const PRODUCTS_URL = '/products';
+import { PRODUCTS_URL } from '../product-urls';
 
 @Component({
   selector: 'app-product-create-page',

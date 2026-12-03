@@ -3,7 +3,7 @@
 
   <div class="product-list__toolbar">
     <app-product-search [query]="facade.query()" (search)="facade.setQuery($event)" />
-    <a app-button routerLink="/products/new">Agregar</a>
+    <a app-button [routerLink]="createUrl">Agregar</a>
   </div>
 
   <div class="product-list__panel">
@@ -21,11 +21,13 @@
           [products]="facade.visibleProducts()"
           [loading]="facade.isInitialLoading()"
           [skeletonRows]="facade.pageSize()"
+          (edit)="editProduct($event)"
         />
         <app-product-card-list
           [products]="facade.visibleProducts()"
           [loading]="facade.isInitialLoading()"
           [skeletonRows]="facade.pageSize()"
+          (edit)="editProduct($event)"
         />
       } @else if (facade.hasProducts()) {
         <app-empty-state
@@ -39,7 +41,7 @@
           heading="Aún no hay productos"
           description="Agrega el primer producto financiero para verlo aquí."
         >
-          <a app-button routerLink="/products/new">Agregar producto</a>
+          <a app-button [routerLink]="createUrl">Agregar producto</a>
         </app-empty-state>
       }
 
