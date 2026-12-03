@@ -1,0 +1,56 @@
+<form class="product-form" [formRoot]="productForm">
+  <div class="product-form__fields">
+    <app-labeled-field label="ID" controlId="product-id" [error]="errors().id" [hint]="hints().id">
+      <input appFieldControl type="text" autocomplete="off" [formField]="productForm.id" />
+    </app-labeled-field>
+
+    <app-labeled-field
+      label="Nombre"
+      controlId="product-name"
+      [error]="errors().name"
+      [hint]="hints().name"
+    >
+      <input appFieldControl type="text" [formField]="productForm.name" />
+    </app-labeled-field>
+
+    <app-labeled-field
+      label="Descripción"
+      controlId="product-description"
+      [error]="errors().description"
+      [hint]="hints().description"
+    >
+      <input appFieldControl type="text" [formField]="productForm.description" />
+    </app-labeled-field>
+
+    <app-labeled-field label="Logo" controlId="product-logo" [error]="errors().logo">
+      <input appFieldControl type="url" inputmode="url" [formField]="productForm.logo" />
+    </app-labeled-field>
+
+    <app-labeled-field
+      label="Fecha Liberación"
+      controlId="product-date-release"
+      [error]="errors().dateRelease"
+    >
+      <input appFieldControl type="date" [formField]="productForm.dateRelease" />
+    </app-labeled-field>
+
+    <app-labeled-field label="Fecha Revisión" controlId="product-date-revision">
+      <input appFieldControl type="date" disabled [value]="revisionDate()" />
+    </app-labeled-field>
+  </div>
+
+  <div class="product-form__actions">
+    <button app-button type="button" variant="secondary" [disabled]="busy()" (click)="reset()">
+      Reiniciar
+    </button>
+    <button
+      app-button
+      type="submit"
+      [loading]="busy()"
+      [disabled]="isSubmitBlocked()"
+      [attr.aria-disabled]="isSubmitDimmed() || null"
+    >
+      Enviar
+    </button>
+  </div>
+</form>
