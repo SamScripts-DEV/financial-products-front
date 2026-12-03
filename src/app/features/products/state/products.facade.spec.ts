@@ -8,6 +8,7 @@ import { ProductRepository } from '../domain/product.repository';
 import {
   ProductsFacade,
   PRODUCT_CREATED_MESSAGE,
+  PRODUCT_NOT_FOUND_MESSAGE,
   PRODUCT_UPDATED_MESSAGE,
 } from './products.facade';
 
@@ -141,6 +142,43 @@ describe('ProductsFacade', () => {
     expect(facade.query()).toBe('debito');
     expect(facade.pageSize()).toBe(10);
     expect(facade.visibleProducts()).toEqual([debit]);
+  });
+
+  describe('product lookup', () => {
+    it('should load only when the store is empty', () => {
+      repository.getAll.mockReturnValue(of([credit]));
+
+      facade.loadIfEmpty();
+      facade.loadIfEmpty();
+
+      expect(repository.getAll).toHaveBeenCalledTimes(1);
+      expect(facade.hasLoaded()).toBe(true);
+    });
+
+    it('should not report as loaded before the first load succeeds', () => {
+      repository.getAll.mockReturnValue(new Subject<readonly Product[]>());
+
+      facade.loadIfEmpty();
+
+      expect(facade.hasLoaded()).toBe(false);
+    });
+
+    it('should find a product by id ignoring the search filter', () => {
+      repository.getAll.mockReturnValue(of([credit, debit]));
+      facade.load();
+      facade.setQuery('debito');
+
+      expect(facade.findProduct('trj-crd')).toEqual(credit);
+      expect(facade.findProduct('missing')).toBeUndefined();
+    });
+
+    it('should notify a missing product', () => {
+      facade.notifyProductNotFound();
+
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'error', message: PRODUCT_NOT_FOUND_MESSAGE }),
+      ]);
+    });
   });
 
   describe('create', () => {

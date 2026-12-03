@@ -11,4 +11,9 @@ export const PRODUCTS_ROUTES: Routes = [
     title: 'Agregar producto',
     loadComponent: () => import('./pages/product-create.page').then((m) => m.ProductCreatePage),
   },
+  {
+    path: ':id/edit',
+    title: 'Editar producto',
+    loadComponent: () => import('./pages/product-edit.page').then((m) => m.ProductEditPage),
+  },
 ];
