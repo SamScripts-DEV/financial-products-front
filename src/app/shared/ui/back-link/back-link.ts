@@ -16,7 +16,7 @@ import { Component } from '@angular/core';
       display: inline-flex;
       align-items: center;
       gap: space(1);
-      min-block-size: 44px;
+      min-block-size: var(--size-touch);
       padding-inline-end: space(2);
       border-radius: var(--radius-sm);
       color: token('color-brand');

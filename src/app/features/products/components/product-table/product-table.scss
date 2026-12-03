@@ -66,8 +66,8 @@
 
 .product-table__menu-placeholder {
   display: inline-block;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: var(--size-touch);
+  block-size: var(--size-touch);
   vertical-align: middle;
 }
 

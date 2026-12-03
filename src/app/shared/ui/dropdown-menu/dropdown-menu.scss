@@ -7,8 +7,8 @@
 .dropdown-menu__trigger {
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: var(--size-touch);
+  block-size: var(--size-touch);
   padding: 0;
   border: 0;
   border-radius: var(--radius-full);
@@ -50,7 +50,7 @@
 }
 
 .dropdown-menu__item {
-  min-block-size: 44px;
+  min-block-size: var(--size-touch);
   padding-inline: space(4);
   border: 0;
   background: transparent;
