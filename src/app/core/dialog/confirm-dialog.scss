@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+
+:host {
+  display: contents;
+}
+
+.confirm-dialog {
+  inline-size: min(100% - #{space(8)}, 560px);
+  max-inline-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: token('surface-card');
+  color: token('color-text-default');
+  box-shadow: var(--shadow-lg);
+
+  &[open] {
+    animation: confirm-dialog-enter var(--duration-base) ease-out;
+  }
+
+  &::backdrop {
+    background: token('surface-overlay');
+  }
+}
+
+.confirm-dialog__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: space(2);
+  min-block-size: 120px;
+  padding: space(8) space(6);
+
+  @include respond-to(md) {
+    min-block-size: 168px;
+    padding: space(10);
+  }
+}
+
+.confirm-dialog__title {
+  margin: 0;
+  color: token('color-brand');
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.confirm-dialog__message {
+  margin: 0;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+
+  @include respond-to(md) {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.confirm-dialog__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: space(4);
+  padding: space(4) space(6);
+  border-block-start: 1px solid token('color-border-default');
+
+  @include respond-to(md) {
+    gap: space(6);
+    padding: space(6) space(10);
+  }
+}
+
+.confirm-dialog__action {
+  inline-size: 100%;
+  min-block-size: 48px;
+  min-inline-size: 0;
+}
+
+@keyframes confirm-dialog-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

@@ -17,16 +17,6 @@ describe('ProductRowMenu', () => {
   let edited: Product[];
   let removed: Product[];
 
-  beforeAll(() => {
-    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement): void {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement): void {
-      this.open = false;
-      this.dispatchEvent(new Event('close'));
-    };
-  });
-
   async function setup(presentation: RowMenuPresentation): Promise<void> {
     fixture = TestBed.createComponent(ProductRowMenu);
     fixture.componentRef.setInput('product', product);
