@@ -25,6 +25,7 @@ export interface ProductSchemaOptions {
   readonly mode: () => ProductFormMode;
   readonly verifyId: IdVerifier;
   readonly today?: () => string;
+  readonly initialReleaseDate?: () => string;
 }
 
 interface LengthLimits {
@@ -48,6 +49,7 @@ export function createProductSchema({
   mode,
   verifyId,
   today = todayIso,
+  initialReleaseDate = () => '',
 }: ProductSchemaOptions): Schema<ProductFormValue> {
   return schema<ProductFormValue>((path) => {
     const { id, name, description } = PRODUCT_CONSTRAINTS;
@@ -55,7 +57,7 @@ export function createProductSchema({
     textRules(path.name, name);
     textRules(path.description, description);
     required(path.logo, { message: PRODUCT_FORM_MESSAGES.required });
-    releaseDateRules(path.dateRelease, today);
+    releaseDateRules(path.dateRelease, today, initialReleaseDate);
 
     idAvailabilityRule(path.id, verifyId);
     disabled(path.id, { when: () => mode() === 'edit' });
@@ -73,13 +75,21 @@ function textRules(
   maxLength(path, limits.maxLength, { message: tooLong });
 }
 
-function releaseDateRules(path: SchemaPath<string>, today: () => string): void {
+function releaseDateRules(
+  path: SchemaPath<string>,
+  today: () => string,
+  initialReleaseDate: () => string,
+): void {
   required(path, { message: PRODUCT_FORM_MESSAGES.required });
   validate(path, ({ value }) =>
-    value() === '' || isTodayOrLater(value(), today())
+    isAcceptedReleaseDate(value(), initialReleaseDate(), today())
       ? null
       : { kind: 'releaseBeforeToday', message: PRODUCT_FORM_MESSAGES.releaseBeforeToday },
   );
+}
+
+function isAcceptedReleaseDate(value: string, initialValue: string, today: string): boolean {
+  return value === '' || value === initialValue || isTodayOrLater(value, today);
 }
 
 function idAvailabilityRule(path: SchemaPath<string>, verifyId: IdVerifier): void {
