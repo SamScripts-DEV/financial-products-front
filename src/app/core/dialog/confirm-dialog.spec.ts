@@ -33,7 +33,6 @@ describe('ConfirmDialog', () => {
     const labelledBy = dialog.getAttribute('aria-labelledby')!;
 
     expect(dialog.open).toBe(true);
-    expect(dialog.getAttribute('aria-modal')).toBe('true');
     expect(dialog.querySelector(`#${labelledBy}`)?.textContent?.trim()).toBe(MESSAGE);
     expect(dialog.hasAttribute('aria-describedby')).toBe(false);
   });

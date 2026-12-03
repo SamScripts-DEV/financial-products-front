@@ -38,7 +38,7 @@ import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 
     .labeled-field__control {
       inline-size: 100%;
-      min-block-size: 44px;
+      min-block-size: var(--size-touch);
       padding-inline: space(3);
       border: 1px solid token('color-border-control');
       border-radius: var(--radius-sm);

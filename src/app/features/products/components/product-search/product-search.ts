@@ -32,7 +32,7 @@ export const SEARCH_DEBOUNCE_MS = 300;
 
     .product-search {
       inline-size: 100%;
-      min-block-size: 44px;
+      min-block-size: var(--size-touch);
       padding-inline: space(3);
       border: 1px solid token('color-border-strong');
       border-radius: var(--radius-md);

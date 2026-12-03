@@ -14,7 +14,7 @@ export function getInitials(name: string): string {
   const words = name.trim().split(WHITESPACE_PATTERN).filter(Boolean);
 
   return words
-    .filter((_, index) => index == 0 || index === words.length - 1)
+    .filter((_, index) => index === 0 || index === words.length - 1)
     .map((word) => word.charAt(0))
     .join('')
     .toLocaleUpperCase(LOCALE);

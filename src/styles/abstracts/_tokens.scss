@@ -18,7 +18,6 @@ $colors: (
 );
 
 $spacing: (
-  '0': 0,
   '1': 4px,
   '2': 8px,
   '3': 12px,
@@ -71,9 +70,12 @@ $font-weights: (
 $z-indexes: (
   'sticky': 10,
   'dropdown': 100,
-  'overlay': 900,
-  'modal': 1000,
   'toast': 1100,
+);
+
+$sizes: (
+  'touch': 44px,
+  'touch-lg': 48px,
 );
 
 $durations: (
@@ -91,5 +93,6 @@ $primitives: (
   'font-size': $font-sizes,
   'font-weight': $font-weights,
   'z': $z-indexes,
+  'size': $sizes,
   'duration': $durations,
 );

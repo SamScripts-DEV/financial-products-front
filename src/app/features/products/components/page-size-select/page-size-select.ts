@@ -30,7 +30,7 @@ import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS, PageSize } from '../../state/page
 
     .page-size__select {
       min-inline-size: 72px;
-      min-block-size: 44px;
+      min-block-size: var(--size-touch);
       padding-inline: space(4) space(8);
       border: 1px solid token('color-border-strong');
       border-radius: var(--radius-md);

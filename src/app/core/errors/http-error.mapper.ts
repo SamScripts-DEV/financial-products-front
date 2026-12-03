@@ -5,7 +5,7 @@ export const ERROR_MESSAGES: Readonly<Record<AppErrorKind, string>> = {
   network: 'No se pudo conectar con el servidor. Por favor, revise su conexión a internet.',
   badRequest:
     'La solicitud enviada al servidor es incorrecta. Por favor, verifique los datos ingresados.',
-  unauthorized: 'No tiene permisos para realizar esta acción',
+  unauthorized: 'No tiene permisos para realizar esta acción.',
   notFound: 'El recurso solicitado no se encontró en el servidor.',
   server: 'Ocurrió un error en el servidor. Por favor, inténtelo de nuevo más tarde.',
   unknown: 'Ocurrió un error desconocido. Por favor, inténtelo de nuevo más tarde.',

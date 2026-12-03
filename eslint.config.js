@@ -42,6 +42,7 @@ module.exports = defineConfig([
       '@typescript-eslint/no-explicit-any': 'error',
       'no-console': 'error',
       'local/no-comments': 'error',
+      eqeqeq: 'error',
     },
   },
   {

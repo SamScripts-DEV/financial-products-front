@@ -36,7 +36,7 @@ export class ToastService {
     this.show('info', message);
   }
 
-  show(type: ToastType, message: string): void {
+  private show(type: ToastType, message: string): void {
     const toast: Toast = { id: ++this.nextId, type, message };
     this.toastList.update((toasts) => [...toasts, toast]);
     this.dismissOverflow();

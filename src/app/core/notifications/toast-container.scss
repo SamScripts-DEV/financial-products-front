@@ -10,7 +10,7 @@
   gap: space(2);
   pointer-events: none;
 
-  @include respond-to(md) {
+  @include respond-to('md') {
     inset-inline-start: auto;
     inline-size: 360px;
   }
@@ -53,8 +53,8 @@
 
   &__close {
     flex-shrink: 0;
-    inline-size: 44px;
-    block-size: 44px;
+    inline-size: var(--size-touch);
+    block-size: var(--size-touch);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;

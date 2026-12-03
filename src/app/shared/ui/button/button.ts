@@ -24,7 +24,7 @@ export type ButtonVariant = 'primary' | 'secondary';
       align-items: center;
       justify-content: center;
       gap: space(2);
-      min-block-size: 44px;
+      min-block-size: var(--size-touch);
       min-inline-size: 96px;
       padding-inline: space(6);
       border: 0;
