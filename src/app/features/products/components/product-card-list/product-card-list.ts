@@ -27,7 +27,7 @@ import { ProductRowMenu } from '../product-row-menu/product-row-menu';
           <li class="product-card">
             <app-avatar [src]="product.logo" [name]="product.name" />
             <div class="product-card__body">
-              <h3 class="product-card__title" [title]="product.name">{{ product.name }}</h3>
+              <h2 class="product-card__title" [title]="product.name">{{ product.name }}</h2>
               <p class="product-card__description" [title]="product.description">
                 {{ product.description }}
               </p>
@@ -118,8 +118,8 @@ import { ProductRowMenu } from '../product-row-menu/product-row-menu';
 
     .product-card__menu-placeholder {
       display: block;
-      inline-size: 44px;
-      block-size: 44px;
+      inline-size: var(--size-touch);
+      block-size: var(--size-touch);
     }
 
     .product-card__dates {

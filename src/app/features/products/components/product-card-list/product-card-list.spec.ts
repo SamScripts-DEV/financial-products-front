@@ -32,7 +32,7 @@ describe('ProductCardList', () => {
     const cards = host.querySelectorAll('[aria-label="Productos financieros"] > li');
 
     expect(cards).toHaveLength(1);
-    expect(cards[0].querySelector('h3')?.textContent).toBe('Tarjeta Crédito');
+    expect(cards[0].querySelector('h2')?.textContent).toBe('Tarjeta Crédito');
     expect(cards[0].textContent).toContain('02/12/2026');
     expect(cards[0].textContent).toContain('02/12/2027');
   });

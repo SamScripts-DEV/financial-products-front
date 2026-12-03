@@ -31,7 +31,7 @@
   min-block-size: 120px;
   padding: space(8) space(6);
 
-  @include respond-to(md) {
+  @include respond-to('md') {
     min-block-size: 168px;
     padding: space(10);
   }
@@ -49,7 +49,7 @@
   font-size: var(--font-size-md);
   overflow-wrap: anywhere;
 
-  @include respond-to(md) {
+  @include respond-to('md') {
     font-size: var(--font-size-lg);
   }
 }
@@ -61,7 +61,7 @@
   padding: space(4) space(6);
   border-block-start: 1px solid token('color-border-default');
 
-  @include respond-to(md) {
+  @include respond-to('md') {
     gap: space(6);
     padding: space(6) space(10);
   }
@@ -69,7 +69,7 @@
 
 .confirm-dialog__action {
   inline-size: 100%;
-  min-block-size: 48px;
+  min-block-size: var(--size-touch-lg);
   min-inline-size: 0;
 }
 
