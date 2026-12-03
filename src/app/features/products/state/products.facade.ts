@@ -8,6 +8,7 @@ import { Observable, firstValueFrom } from 'rxjs';
 import { Product } from '../domain/product.model';
 
 export const PRODUCT_CREATED_MESSAGE = 'Producto agregado correctamente.';
+export const PRODUCT_UPDATED_MESSAGE = 'Producto actualizado correctamente.';
 
 @Service()
 export class ProductsFacade {
@@ -59,6 +60,25 @@ export class ProductsFacade {
       this.toastService.error(toAppError(error).message);
       return false;
     }
+  }
+
+  update(product: Product): void {
+    const snapshot = this.store.snapshot();
+    this.store.upsert(product);
+    this.repository.update(product).subscribe({
+      next: (updated) => this.confirmUpdate(updated),
+      error: (error: unknown) => this.rollback(snapshot, error),
+    });
+  }
+
+  private confirmUpdate(updated: Product): void {
+    this.store.upsert(updated);
+    this.toastService.success(PRODUCT_UPDATED_MESSAGE);
+  }
+
+  private rollback(snapshot: readonly Product[], error: unknown): void {
+    this.store.restore(snapshot);
+    this.toastService.error(toAppError(error).message);
   }
 
   private handleLoadError(error: unknown): void {

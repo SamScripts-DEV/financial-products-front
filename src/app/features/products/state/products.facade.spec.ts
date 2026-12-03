@@ -5,7 +5,11 @@ import { ERROR_MESSAGES } from '../../../core/errors/http-error.mapper';
 import { ToastService } from '../../../core/notifications/toast.service';
 import { Product } from '../domain/product.model';
 import { ProductRepository } from '../domain/product.repository';
-import { ProductsFacade, PRODUCT_CREATED_MESSAGE } from './products.facade';
+import {
+  ProductsFacade,
+  PRODUCT_CREATED_MESSAGE,
+  PRODUCT_UPDATED_MESSAGE,
+} from './products.facade';
 
 function buildProduct(id: string, name: string): Product {
   return {
@@ -178,6 +182,50 @@ describe('ProductsFacade', () => {
       expect(facade.visibleProducts()).toEqual([debit]);
       expect(toastService.toasts()).toEqual([
         expect.objectContaining({ type: 'error', message: ERROR_MESSAGES.badRequest }),
+      ]);
+    });
+  });
+
+  describe('update', () => {
+    const renamed = { ...credit, name: 'Tarjeta Crédito Oro' };
+
+    beforeEach(() => {
+      repository.getAll.mockReturnValue(of([credit, debit]));
+      facade.load();
+    });
+
+    it('should apply the change before the api answers', () => {
+      repository.update.mockReturnValue(new Subject<Product>());
+
+      facade.update(renamed);
+
+      expect(repository.update).toHaveBeenCalledWith(renamed);
+      expect(facade.visibleProducts()).toEqual([renamed, debit]);
+      expect(toastService.toasts()).toEqual([]);
+    });
+
+    it('should keep the product returned by the api and notify success', () => {
+      const normalized = { ...renamed, description: 'Descripción normalizada' };
+      repository.update.mockReturnValue(of(normalized));
+
+      facade.update(renamed);
+
+      expect(facade.visibleProducts()).toEqual([normalized, debit]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'success', message: PRODUCT_UPDATED_MESSAGE }),
+      ]);
+    });
+
+    it('should roll back and notify the error when the api fails', () => {
+      const response = new Subject<Product>();
+      repository.update.mockReturnValue(response);
+      facade.update(renamed);
+
+      response.error(serverError);
+
+      expect(facade.visibleProducts()).toEqual([credit, debit]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'error', message: serverError.message }),
       ]);
     });
   });
