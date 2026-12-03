@@ -45,7 +45,11 @@ export class ProductForm {
 
   protected readonly productForm = form(
     this.model,
-    createProductSchema({ mode: this.mode, verifyId: (id) => this.idVerifier()(id) }),
+    createProductSchema({
+      mode: this.mode,
+      verifyId: (id) => this.idVerifier()(id),
+      initialReleaseDate: () => this.initialValue()?.dateRelease ?? '',
+    }),
     {
       submission: {
         action: async () => this.submitted.emit(this.toProduct()),

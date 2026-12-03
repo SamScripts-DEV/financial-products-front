@@ -5,7 +5,8 @@ import { Observable, of } from 'rxjs';
 import { ProductForm } from '../components/product-form/product-form';
 import { Product } from '../domain/product.model';
 import { ProductsFacade } from '../state/products.facade';
-import { PRODUCTS_URL, ProductCreatePage } from './product-create.page';
+import { PRODUCTS_URL } from '../product-urls';
+import { ProductCreatePage } from './product-create.page';
 
 const PRODUCT: Product = {
   id: 'trj-crd',

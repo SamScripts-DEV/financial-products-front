@@ -1,6 +1,10 @@
-import { TestBed } from '@angular/core/testing';
-import { ComponentFixture } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import {
+  ComponentFixture,
+  DeferBlockBehavior,
+  DeferBlockState,
+  TestBed,
+} from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { Observable, Subject, of, throwError } from 'rxjs';
 import { AppError } from '../../../core/errors/app-error.model';
 import { ERROR_MESSAGES } from '../../../core/errors/http-error.mapper';
@@ -38,6 +42,7 @@ describe('ProductListPage', () => {
       verifyId: jest.fn(),
     };
     TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Manual,
       providers: [provideRouter([]), { provide: ProductRepository, useValue: repository }],
     });
   });
@@ -113,5 +118,27 @@ describe('ProductListPage', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(ProductsFacade).pageSize()).toBe(10);
+  });
+
+  it('should navigate to the edit page from a row menu', async () => {
+    await render(of([credit, debit]));
+    const navigate = jest.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const [firstRowMenu] = await fixture.getDeferBlocks();
+    await firstRowMenu.render(DeferBlockState.Complete);
+
+    host.querySelector<HTMLButtonElement>('[aria-label="Acciones de Tarjeta Crédito"]')!.click();
+    await fixture.whenStable();
+    findButton('Editar')!.click();
+    await fixture.whenStable();
+
+    expect(navigate).toHaveBeenCalledWith(['/products', 'trj-crd', 'edit']);
+  });
+
+  it('should link the add buttons to the create page', async () => {
+    await render(of([]));
+
+    const links = Array.from(host.querySelectorAll('a')).map((link) => link.getAttribute('href'));
+
+    expect(links).toEqual(['/products/new', '/products/new']);
   });
 });

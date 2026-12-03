@@ -178,4 +178,29 @@ describe('createProductSchema', () => {
       expect(productForm().valid()).toBe(true);
     });
   });
+
+  describe('release date of an existing product', () => {
+    const PAST_RELEASE = '2025-06-01';
+
+    function createEditForm(dateRelease: string) {
+      const model = signal<ProductFormValue>({ ...VALID_VALUE, dateRelease });
+      const productSchema = createProductSchema({
+        mode: () => 'edit',
+        verifyId,
+        today: () => TODAY,
+        initialReleaseDate: () => PAST_RELEASE,
+      });
+      return form(model, productSchema, { injector: TestBed.inject(Injector) });
+    }
+
+    it.each([
+      ['keep its past date', PAST_RELEASE, []],
+      ['move it to another past date', '2025-07-01', [PRODUCT_FORM_MESSAGES.releaseBeforeToday]],
+      ['move it to today', TODAY, []],
+    ])('should let the user %s', (_label, dateRelease, messages) => {
+      const productForm = createEditForm(dateRelease);
+
+      expect(messagesOf(productForm.dateRelease())).toEqual(messages);
+    });
+  });
 });

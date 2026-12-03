@@ -1,13 +1,14 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { DisplayDatePipe } from '../../../../shared/pipes/display-date.pipe';
 import { Avatar } from '../../../../shared/ui/avatar/avatar';
 import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 import { Product } from '../../domain/product.model';
 import { DEFAULT_PAGE_SIZE } from '../../state/page-size';
+import { ProductRowMenu } from '../product-row-menu/product-row-menu';
 
 @Component({
   selector: 'app-product-card-list',
-  imports: [Avatar, DisplayDatePipe, Skeleton],
+  imports: [Avatar, DisplayDatePipe, ProductRowMenu, Skeleton],
   template: `
     <ul class="product-cards" aria-label="Productos financieros" [attr.aria-busy]="loading()">
       @if (loading()) {
@@ -40,6 +41,18 @@ import { DEFAULT_PAGE_SIZE } from '../../state/page-size';
                   <dd>{{ product.dateRevision | displayDate }}</dd>
                 </div>
               </dl>
+            </div>
+            <div class="product-card__menu">
+              @defer (on idle) {
+                <app-product-row-menu
+                  presentation="sheet"
+                  [product]="product"
+                  (edit)="edit.emit($event)"
+                  (remove)="remove.emit($event)"
+                />
+              } @placeholder {
+                <span class="product-card__menu-placeholder" aria-hidden="true"></span>
+              }
             </div>
           </li>
         }
@@ -96,6 +109,19 @@ import { DEFAULT_PAGE_SIZE } from '../../state/page-size';
       @include truncate;
     }
 
+    .product-card__menu {
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-block-start: calc(-1 * #{space(2)});
+      margin-inline-end: calc(-1 * #{space(2)});
+    }
+
+    .product-card__menu-placeholder {
+      display: block;
+      inline-size: 44px;
+      block-size: 44px;
+    }
+
     .product-card__dates {
       display: flex;
       flex-wrap: wrap;
@@ -118,6 +144,8 @@ export class ProductCardList {
   readonly products = input.required<readonly Product[]>();
   readonly loading = input(false);
   readonly skeletonRows = input<number>(DEFAULT_PAGE_SIZE);
+  readonly edit = output<Product>();
+  readonly remove = output<Product>();
 
   protected readonly placeholderRows = computed(() =>
     Array.from({ length: this.skeletonRows() }, (_, index) => index),

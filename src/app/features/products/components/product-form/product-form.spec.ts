@@ -192,5 +192,24 @@ describe('ProductForm', () => {
       expect(host.verifyId).not.toHaveBeenCalled();
       expect(host.submitted).toEqual([PRODUCT]);
     });
+
+    it('should accept an already released product while its date is unchanged', async () => {
+      const released = { ...PRODUCT, dateRelease: '2020-01-15', dateRevision: '2021-01-15' };
+      host.initialValue.set(released);
+      await fixture.whenStable();
+
+      await submit();
+
+      expect(host.submitted).toEqual([released]);
+    });
+
+    it('should reject moving an already released product to another past date', async () => {
+      host.initialValue.set({ ...PRODUCT, dateRelease: '2020-01-15', dateRevision: '2021-01-15' });
+      await fixture.whenStable();
+
+      await type('product-date-release', '2020-02-01');
+
+      expect(errorText('product-date-release')).toBe(PRODUCT_FORM_MESSAGES.releaseBeforeToday);
+    });
   });
 });
