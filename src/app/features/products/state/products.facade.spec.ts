@@ -9,6 +9,7 @@ import {
   ProductsFacade,
   PRODUCT_CREATED_MESSAGE,
   PRODUCT_NOT_FOUND_MESSAGE,
+  PRODUCT_REMOVED_MESSAGE,
   PRODUCT_UPDATED_MESSAGE,
 } from './products.facade';
 
@@ -264,6 +265,53 @@ describe('ProductsFacade', () => {
       expect(facade.visibleProducts()).toEqual([credit, debit]);
       expect(toastService.toasts()).toEqual([
         expect.objectContaining({ type: 'error', message: serverError.message }),
+      ]);
+    });
+  });
+
+  describe('remove', () => {
+    const savings = buildProduct('cta-aho', 'Cuenta Ahorro');
+
+    beforeEach(() => {
+      repository.getAll.mockReturnValue(of([credit, debit, savings]));
+      facade.load();
+    });
+
+    it('should remove the product before the api answers', () => {
+      repository.remove.mockReturnValue(new Subject<void>());
+
+      facade.remove(debit.id);
+
+      expect(repository.remove).toHaveBeenCalledWith(debit.id);
+      expect(facade.visibleProducts()).toEqual([credit, savings]);
+      expect(toastService.toasts()).toEqual([]);
+    });
+
+    it('should notify success when the api confirms', () => {
+      repository.remove.mockReturnValue(of(undefined));
+
+      facade.remove(debit.id);
+
+      expect(facade.visibleProducts()).toEqual([credit, savings]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'success', message: PRODUCT_REMOVED_MESSAGE }),
+      ]);
+    });
+
+    it.each<AppError>([
+      serverError,
+      { kind: 'notFound', status: 404, message: ERROR_MESSAGES.notFound },
+      { kind: 'unauthorized', status: 401, message: ERROR_MESSAGES.unauthorized },
+    ])('should restore the product in place and notify a $status error', (error) => {
+      const response = new Subject<void>();
+      repository.remove.mockReturnValue(response);
+      facade.remove(debit.id);
+
+      response.error(error);
+
+      expect(facade.visibleProducts()).toEqual([credit, debit, savings]);
+      expect(toastService.toasts()).toEqual([
+        expect.objectContaining({ type: 'error', message: error.message }),
       ]);
     });
   });
