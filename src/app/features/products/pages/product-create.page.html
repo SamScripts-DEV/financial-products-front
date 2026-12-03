@@ -1,0 +1,13 @@
+<section class="product-create" aria-labelledby="product-create-title">
+  <header class="product-create__header">
+    <h1 id="product-create-title" class="product-create__title">Formulario de Registro</h1>
+  </header>
+
+  <div class="product-create__body">
+    <app-product-form
+      [idVerifier]="facade.verifyId"
+      [busy]="saving()"
+      (submitted)="create($event)"
+    />
+  </div>
+</section>

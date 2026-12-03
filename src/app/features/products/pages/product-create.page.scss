@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.product-create {
+  max-inline-size: 720px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  background: token('surface-card');
+  box-shadow: var(--shadow-sm);
+}
+
+.product-create__header {
+  padding: space(6) space(4);
+  border-block-end: 1px solid token('color-border-strong');
+  text-align: center;
+}
+
+.product-create__title {
+  font-size: var(--font-size-xl);
+}
+
+.product-create__body {
+  padding: space(6) space(4);
+
+  @include respond-to('md') {
+    padding: space(8) space(10);
+  }
+}
