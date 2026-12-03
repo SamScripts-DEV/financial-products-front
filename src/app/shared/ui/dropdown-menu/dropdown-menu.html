@@ -1,0 +1,47 @@
+<button
+  #trigger
+  type="button"
+  class="dropdown-menu__trigger"
+  aria-haspopup="menu"
+  [id]="triggerId"
+  [attr.aria-label]="label()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? menuId : null"
+  (mousedown)="$event.preventDefault()"
+  (click)="toggle()"
+  (keydown.arrowdown)="openWithKey($event, 0)"
+  (keydown.arrowup)="openWithKey($event, items().length - 1)"
+>
+  <svg class="dropdown-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="5" r="2" />
+    <circle cx="12" cy="12" r="2" />
+    <circle cx="12" cy="19" r="2" />
+  </svg>
+</button>
+@if (open()) {
+  <div
+    class="dropdown-menu__panel"
+    role="menu"
+    tabindex="-1"
+    [id]="menuId"
+    [attr.aria-labelledby]="triggerId"
+    [style.top.px]="position().top"
+    [style.bottom.px]="position().bottom"
+    [style.right.px]="position().right"
+    (keydown)="handleMenuKey($event)"
+  >
+    @for (item of items(); track item.id) {
+      <button
+        #menuItem
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        class="dropdown-menu__item"
+        [class.dropdown-menu__item--danger]="item.tone === 'danger'"
+        (click)="select(item)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </div>
+}
