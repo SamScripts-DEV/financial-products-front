@@ -56,6 +56,13 @@ describe('ProductCreatePage', () => {
     expect(productForm().busy()).toBe(false);
   });
 
+  it('should link back to the product list', () => {
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a.back-link');
+
+    expect(link?.getAttribute('href')).toBe(PRODUCTS_URL);
+    expect(link?.textContent?.trim()).toBe('Volver al listado');
+  });
+
   it('should create the product and go back to the list', async () => {
     facade.create.mockResolvedValue(true);
 

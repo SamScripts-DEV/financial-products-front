@@ -1,8 +1,18 @@
 @use 'abstracts' as *;
 
 .product-create {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
   max-inline-size: 720px;
   margin-inline: auto;
+}
+
+.product-create__back {
+  align-self: flex-start;
+}
+
+.product-create__card {
   border-radius: var(--radius-lg);
   background: token('surface-card');
   box-shadow: var(--shadow-sm);
