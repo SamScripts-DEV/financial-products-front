@@ -1,0 +1,32 @@
+<dialog
+  #dialog
+  class="confirm-dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-describedby]="describedBy()"
+  (close)="cancel()"
+>
+  @if (request(); as request) {
+    <div class="confirm-dialog__body">
+      @if (request.title) {
+        <h2 class="confirm-dialog__title" [id]="titleId">{{ request.title }}</h2>
+      }
+      <p class="confirm-dialog__message" [id]="messageId">{{ request.message }}</p>
+    </div>
+    <div class="confirm-dialog__actions">
+      <button
+        #cancelButton
+        app-button
+        class="confirm-dialog__action"
+        variant="secondary"
+        type="button"
+        (click)="cancel()"
+      >
+        {{ request.cancelLabel }}
+      </button>
+      <button app-button class="confirm-dialog__action" type="button" (click)="confirm()">
+        {{ request.confirmLabel }}
+      </button>
+    </div>
+  }
+</dialog>

@@ -20,16 +20,6 @@ describe('ProductCardList', () => {
   let fixture: ComponentFixture<ProductCardList>;
   let host: HTMLElement;
 
-  beforeAll(() => {
-    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement): void {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement): void {
-      this.open = false;
-      this.dispatchEvent(new Event('close'));
-    };
-  });
-
   beforeEach(async () => {
     TestBed.configureTestingModule({ deferBlockBehavior: DeferBlockBehavior.Manual });
     fixture = TestBed.createComponent(ProductCardList);

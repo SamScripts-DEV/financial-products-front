@@ -6,6 +6,7 @@ import {
 } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Observable, Subject, of, throwError } from 'rxjs';
+import { ConfirmDialogService } from '../../../core/dialog/confirm-dialog.service';
 import { AppError } from '../../../core/errors/app-error.model';
 import { ERROR_MESSAGES } from '../../../core/errors/http-error.mapper';
 import { Product } from '../domain/product.model';
@@ -58,6 +59,15 @@ describe('ProductListPage', () => {
     return Array.from(host.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === name,
     );
+  }
+
+  async function chooseFirstRowAction(action: string): Promise<void> {
+    const [firstRowMenu] = await fixture.getDeferBlocks();
+    await firstRowMenu.render(DeferBlockState.Complete);
+    host.querySelector<HTMLButtonElement>('[aria-label="Acciones de Tarjeta Crédito"]')!.click();
+    await fixture.whenStable();
+    findButton(action)!.click();
+    await fixture.whenStable();
   }
 
   it('should list the products with the results count', async () => {
@@ -123,15 +133,35 @@ describe('ProductListPage', () => {
   it('should navigate to the edit page from a row menu', async () => {
     await render(of([credit, debit]));
     const navigate = jest.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    const [firstRowMenu] = await fixture.getDeferBlocks();
-    await firstRowMenu.render(DeferBlockState.Complete);
 
-    host.querySelector<HTMLButtonElement>('[aria-label="Acciones de Tarjeta Crédito"]')!.click();
-    await fixture.whenStable();
-    findButton('Editar')!.click();
-    await fixture.whenStable();
+    await chooseFirstRowAction('Editar');
 
     expect(navigate).toHaveBeenCalledWith(['/products', 'trj-crd', 'edit']);
+  });
+
+  it('should not remove the product when the confirmation is cancelled', async () => {
+    await render(of([credit, debit]));
+    const open = jest.spyOn(TestBed.inject(ConfirmDialogService), 'open').mockResolvedValue(false);
+
+    await chooseFirstRowAction('Eliminar');
+
+    expect(open).toHaveBeenCalledWith({
+      message: '¿Estás seguro de eliminar el producto Tarjeta Crédito?',
+    });
+    expect(repository.remove).not.toHaveBeenCalled();
+    expect(host.querySelectorAll('tbody tr')).toHaveLength(2);
+  });
+
+  it('should remove the confirmed product and move focus to the page heading', async () => {
+    await render(of([credit, debit]));
+    jest.spyOn(TestBed.inject(ConfirmDialogService), 'open').mockResolvedValue(true);
+    repository.remove.mockReturnValue(of(undefined));
+
+    await chooseFirstRowAction('Eliminar');
+
+    expect(repository.remove).toHaveBeenCalledWith('trj-crd');
+    expect(host.querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(document.activeElement).toBe(host.querySelector('h1'));
   });
 
   it('should link the add buttons to the create page', async () => {

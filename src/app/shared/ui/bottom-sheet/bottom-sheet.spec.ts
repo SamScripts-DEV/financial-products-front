@@ -18,16 +18,6 @@ describe('BottomSheet', () => {
   let fixture: ComponentFixture<TestHost>;
   let dialog: HTMLDialogElement;
 
-  beforeAll(() => {
-    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement): void {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement): void {
-      this.open = false;
-      this.dispatchEvent(new Event('close'));
-    };
-  });
-
   beforeEach(async () => {
     fixture = TestBed.createComponent(TestHost);
     await fixture.whenStable();

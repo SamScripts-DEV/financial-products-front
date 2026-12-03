@@ -10,6 +10,7 @@ import { Product } from '../domain/product.model';
 export const PRODUCT_CREATED_MESSAGE = 'Producto agregado correctamente.';
 export const PRODUCT_UPDATED_MESSAGE = 'Producto actualizado correctamente.';
 export const PRODUCT_NOT_FOUND_MESSAGE = 'El producto que buscas no existe.';
+export const PRODUCT_REMOVED_MESSAGE = 'Producto eliminado correctamente.';
 
 @Service()
 export class ProductsFacade {
@@ -83,6 +84,15 @@ export class ProductsFacade {
     this.store.upsert(product);
     this.repository.update(product).subscribe({
       next: (updated) => this.confirmUpdate(updated),
+      error: (error: unknown) => this.rollback(snapshot, error),
+    });
+  }
+
+  remove(id: string): void {
+    const snapshot = this.store.snapshot();
+    this.store.removeById(id);
+    this.repository.remove(id).subscribe({
+      next: () => this.toastService.success(PRODUCT_REMOVED_MESSAGE),
       error: (error: unknown) => this.rollback(snapshot, error),
     });
   }
